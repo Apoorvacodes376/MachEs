@@ -1,0 +1,2 @@
+[daily-email]
+schedule = "0 7 * * *"
