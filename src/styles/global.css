@@ -116,6 +116,7 @@ input:focus, textarea:focus, select:focus {
   background: var(--accent-hover);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+  color:#fff;
 }
 
 .btn-outline {
@@ -1702,4 +1703,28 @@ input:focus, textarea:focus, select:focus {
 .btn-danger:disabled {
   opacity: 0.4;
   pointer-events: none;
+}
+
+
+.footer-connect {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap; /* Keep everything on one line */
+  font-size: 1.2rem;
+
+}
+
+.footer-connect a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  transition: 0.3s;
+}
+
+.footer-connect a:hover {
+  color: #ef4444;
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Target, Flame, BarChart2, Trophy, CheckCircle, XCircle } from 'lucide-react'
 import { supabase } from '../lib/supabase'
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const levels = [0,0,1,0,2,1,3,2,4,1,0,2,1,3,2,4,1,0,2,3,1,2,0,1,3,4,2,1,0,3,2,1,4,0,1,2,0,1,2,3,4,1,2,0,1,3,2,4,1,0,2,1,3,2,4,1,0,2,3,1,2,0,1,3,4,2,1,0,3,2,1,4]
 const levelClass = ['','l1','l2','l3','l4']
@@ -98,7 +99,7 @@ export default function Landing() {
       <section className="how-it-works" id="how-it-works">
         <div className="container">
           <h2 className="section-title">How It Works</h2>
-          <p className="section-subtitle">Three simple steps to transform your productivity</p>
+          <p className="section-subtitle">Four simple steps to transform your productivity</p>
           <div className="steps-grid">
             {steps.map((s, i) => <StepCard key={s.title} Icon={stepIcons[i]} title={s.title} desc={s.desc} delay={i * 100} />)}
           </div>
@@ -138,7 +139,48 @@ export default function Landing() {
 
       <footer className="footer">
         <div className="container">
-          <p>© {new Date().getFullYear()} Mach Es. Built with care.</p>
+          {/* <div className="footer-socials">
+          <p>Connect with the dev: <span/>
+          {/* <a href="mailto:contact@maches.com" className="btn btn-secondary"></a> */}
+          {/* <a
+            href="https://github.com/Apoorvacodes376"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <FaGithub />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/gvl-apoorva-3061ba328/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <FaLinkedin />
+          </a>
+                  </p>
+        </div> */} 
+        <div className="footer-connect">
+          <span>Connect with the dev </span>
+
+          <a
+            href="https://github.com/Apoorvacodes376"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaGithub />
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/gvl-apoorva-3061ba328/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaLinkedin />
+          </a>
+        </div>
+        <br/>
+        <p>© {new Date().getFullYear()} Mach Es. Built with passion :)</p>
         </div>
       </footer>
     </>

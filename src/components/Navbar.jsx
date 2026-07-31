@@ -18,7 +18,21 @@ export default function Navbar() {
     <>
       <nav className="navbar">
         <div className="container">
-          <Link to="/" className="nav-logo" onClick={close}>
+          {/* <Link to="/" className="nav-logo" onClick={close}> */}
+          <Link
+              to="/"
+              className="nav-logo"
+              onClick={() => {
+                close();
+
+                if (window.location.pathname === "/") {
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                  });
+                }
+              }}
+            >
             <div className="logo-badge">ME</div>
             <span>Mach Es</span>
           </Link>
@@ -30,7 +44,18 @@ export default function Navbar() {
                   ? <Link to={l.to} className="btn btn-primary nav-cta">{l.label}</Link>
                   : l.style === 'ghost'
                   ? <Link to={l.to} className="nav-link-ghost">{l.label}</Link>
-                  : <Link to={l.to} className={location.pathname === l.to ? 'active' : ''}>{l.label}</Link>
+                  // : <Link to={l.to} className={location.pathname === l.to ? 'active' : ''}>{l.label}</Link>
+                  : l.to.startsWith('/#')
+                  ? (
+                      <a href={l.to.substring(1)}>
+                        {l.label}
+                      </a>
+                    )
+                  : (
+                      <Link to={l.to} className={location.pathname === l.to ? 'active' : ''}>
+                        {l.label}
+                      </Link>
+                    )
                 }
               </li>
             ))}
